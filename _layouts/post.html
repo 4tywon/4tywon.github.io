@@ -11,10 +11,11 @@ layout: default
   {% endif %}
   {% if page.image %}
     <div class="featured-image">
-      <img src="{{ site.github.url }}/assets/img/{{ page.image }}">
+      {% include image-path.html image=page.image %}<img src="{{ image_path | relative_url }}" alt="{{ page.title | escape }}">
     </div>
   {% endif %}
   <article>
     {{ content }}
   </article>
+  {% include more-posts.html %}
 </div>

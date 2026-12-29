@@ -1,0 +1,38 @@
+{%- comment -%}
+Wraps jekyll-seo-tag and corrects two things in its output:
+1. Posts name images by bare filename, so point them at the real file.
+2. Without a `description:` in the front matter, the plugin falls back to the
+   first heading or the site tagline. Use the page's own first full paragraph.
+{%- endcomment -%}
+{%- capture seo -%}{% seo %}{%- endcapture -%}
+{%- if page.image -%}
+  {%- include image-path.html image=page.image -%}
+  {%- assign wrong_image = '/' | append: page.image | absolute_url -%}
+  {%- assign right_image = image_path | absolute_url -%}
+  {%- assign seo = seo | replace: wrong_image, right_image -%}
+{%- endif -%}
+{%- if page.layout == 'post' -%}
+{%- unless page.description -%}
+  {%- assign summary = '' -%}
+  {%- assign paragraphs = page.content | split: '<p>' -%}
+  {%- for paragraph in paragraphs offset: 1 -%}
+    {%- assign html = paragraph | split: '</p>' | first -%}
+    {%- if html contains '\(' or html contains '\[' or html contains 'math/tex' -%}{%- continue -%}{%- endif -%}
+    {%- assign text = html | strip_html | normalize_whitespace -%}
+    {%- if text.size >= 50 -%}{%- assign summary = text | truncate: 160 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if summary != '' -%}
+    {%- assign old = seo | split: '<meta name="description" content="' | last | split: '" />' | first -%}
+    {%- assign old_tag = 'description" content="' | append: old | append: '"' -%}
+    {%- assign summary_attr = summary | replace: '"', '&quot;' | replace: '<', '&lt;' | replace: '>', '&gt;' -%}
+    {%- assign new_tag = 'description" content="' | append: summary_attr | append: '"' -%}
+    {%- assign seo = seo | replace: old_tag, new_tag -%}
+    {%- assign json_old = seo | split: '"description":"' | last | split: '","' | first | split: '"}' | first -%}
+    {%- assign json_old = '"description":"' | append: json_old | append: '"' -%}
+    {%- assign json_new = summary | replace: '&quot;', '"' | replace: '&amp;', '&' | jsonify | replace: '<', '\u003c' -%}
+    {%- assign json_new = '"description":' | append: json_new -%}
+    {%- assign seo = seo | replace: json_old, json_new -%}
+  {%- endif -%}
+{%- endunless -%}
+{%- endif -%}
+{{ seo }}

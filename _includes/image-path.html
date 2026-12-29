@@ -1,0 +1,9 @@
+{%- comment -%}
+Sets image_path for a post image: the small copy in assets/img/thumbs if
+_scripts/make_thumbnails.py has made one, otherwise the original.
+{%- endcomment -%}
+{%- assign image_ext = include.image | split: '.' | last | prepend: '.' -%}
+{%- assign image_stem = include.image | replace: image_ext, '' -%}
+{%- assign image_path = '/assets/img/thumbs/' | append: image_stem | append: '.jpg' -%}
+{%- assign image_thumb = site.static_files | where: 'path', image_path | first -%}
+{%- unless image_thumb -%}{%- assign image_path = '/assets/img/' | append: include.image -%}{%- endunless -%}

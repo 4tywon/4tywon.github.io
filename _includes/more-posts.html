@@ -1,0 +1,23 @@
+{%- comment -%} Up to 3 posts: shared category first, then most recent. {%- endcomment -%}
+{%- assign picked = '' | split: '' -%}
+{%- for candidate in site.posts -%}
+  {%- if picked.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- if candidate.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- for category in candidate.categories -%}
+    {%- if page.categories contains category -%}{%- assign picked = picked | push: candidate -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- for candidate in site.posts -%}
+  {%- if picked.size >= 3 -%}{%- break -%}{%- endif -%}
+  {%- if candidate.url == page.url or picked contains candidate -%}{%- continue -%}{%- endif -%}
+  {%- assign picked = picked | push: candidate -%}
+{%- endfor -%}
+<nav class="more-posts">
+  <h2>{{ site.data.settings.more_posts }}</h2>
+  <ul>
+    {% for item in picked %}
+    <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/feed.xml' | relative_url }}"><i class="fa fa-rss" aria-hidden="true"></i> RSS</a></p>
+</nav>

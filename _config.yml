@@ -5,6 +5,7 @@ paginate:            10
 
 # Build settings
 url:                 "https://www.brooklyndistance.com"
+baseurl:             ""
 markdown:            kramdown
 mathjax:             yes
 highlighter:         rouge
@@ -19,3 +20,12 @@ author:              "Rohan Rao"
 # RSS 2.0 can be used instead of Atom by uncommenting following two lines
 #feed:
 #  path: rss-feed.xml
+
+# This post embeds its images inline (about 30 MB), so keep its body out of the
+# feed. Safe to remove once _scripts/extract_embedded_images.py has been run.
+defaults:
+  - scope:
+      path: "_posts/2025-11-12-SimpsonsAP.md"
+    values:
+      feed:
+        excerpt_only: true

@@ -3,12 +3,10 @@ disqus:
   comments: false
   disqus_shortname: 'millennial-3'
 
-# If you are not using Google Analytics, please change 'google-ID' to an empty string
-google-ID: ''
-
 menu:
 - {name: 'Publications',              url: 'publications'}
 - {name: 'About',              url: 'about'}
+- {name: 'RSS',                url: 'feed.xml'}
 
 # Available social icons are powered by Font Awesome, so you can use any icon that they offer
 #social:
@@ -19,6 +17,9 @@ pagination:
   previous_page: 'Older'
 
 # sharing_button_prompt: 'Feel free to share!'
+
+# Heading above the links at the end of each post
+more_posts: 'More posts'
 
 #related_posts: 'You may also enjoy...'
 
