@@ -1,0 +1,10 @@
+#!/bin/sh
+# Post text is human-written only: refuse commits made from a Claude Code
+# session (which sets CLAUDECODE=1) that touch post or page content.
+[ -n "$CLAUDECODE" ] || exit 0
+files=$(git diff --cached --name-only --no-renames -- _posts _drafts pages) || exit 1
+[ -z "$files" ] && exit 0
+echo "Blocked: Claude Code may not commit changes to post text:" >&2
+echo "$files" >&2
+echo "Review the diff and commit from your own terminal." >&2
+exit 1

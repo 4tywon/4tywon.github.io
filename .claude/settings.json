@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/_posts/**)",
+      "Edit(/_drafts/**)",
+      "Edit(/pages/**)"
+    ]
+  }
+}
