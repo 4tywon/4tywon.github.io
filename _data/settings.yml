@@ -6,7 +6,7 @@ disqus:
 menu:
 - {name: 'Publications',              url: 'publications'}
 - {name: 'About',              url: 'about'}
-- {name: 'RSS',                url: 'feed.xml'}
+- {name: 'Subscribe',          url: 'subscribe'}
 
 # Available social icons are powered by Font Awesome, so you can use any icon that they offer
 #social:

@@ -4,3 +4,24 @@
   margin: 10px auto 10px;
   padding: 0px 10px 10px;
 }
+
+/*
+  Subscribe page
+*/
+
+.subscribe-feed label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.subscribe-feed input {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 8px;
+  font-size: 16px;
+}
+.subscribe-feed button {
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}

@@ -1,0 +1,24 @@
+---
+layout: page
+title: Subscribe
+permalink: /subscribe
+image: manhattan_distance.png
+---
+{% assign feed_url = '/feed.xml' | absolute_url %}
+<div class="subscribe-feed">
+  <label for="feed-url"><i class="fa fa-rss" aria-hidden="true"></i> RSS feed</label>
+  <input id="feed-url" type="text" readonly value="{{ feed_url }}">
+  <button id="copy-feed" type="button">Copy link</button>
+</div>
+<script>
+  document.getElementById('copy-feed').addEventListener('click', function () {
+    var button = this, field = document.getElementById('feed-url');
+    field.select();
+    function done() { button.textContent = 'Copied'; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(field.value).then(done, function () {});
+    } else if (document.execCommand('copy')) {
+      done();
+    }
+  });
+</script>
