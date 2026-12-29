@@ -29,3 +29,8 @@ defaults:
     values:
       feed:
         excerpt_only: true
+  # Link preview image for the About and Publications pages
+  - scope:
+      path: "pages"
+    values:
+      image: manhattan_distance.png
