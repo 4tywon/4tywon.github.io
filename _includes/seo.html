@@ -10,6 +10,9 @@ Wraps jekyll-seo-tag and corrects two things in its output:
   {%- assign wrong_image = '/' | append: page.image | absolute_url -%}
   {%- assign right_image = image_path | absolute_url -%}
   {%- assign seo = seo | replace: wrong_image, right_image -%}
+  {%- comment -%} On /page2/ and later the plugin resolves it relative to the page. {%- endcomment -%}
+  {%- assign wrong_image = page.url | append: page.image | absolute_url -%}
+  {%- assign seo = seo | replace: wrong_image, right_image -%}
 {%- endif -%}
 {%- if page.layout == 'post' -%}
 {%- unless page.description -%}
